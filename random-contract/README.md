@@ -161,7 +161,7 @@ pub fn flip_coin(&mut self, choice: CoinSide) -> Promise {
         "WasmUrl": {
             "url": WASM_URL,   // the pinned random-example build on FastFS
             "hash": WASM_HASH, // its sha256
-            "build_target": "wasm32-wasip1"
+            "build_target": "wasm32-wasip2"
         }
     });
 

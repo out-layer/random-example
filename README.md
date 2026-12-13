@@ -30,19 +30,19 @@ Reads input from stdin and writes output to stdout.
 
 ```bash
 # Add WASI target
-rustup target add wasm32-wasip1
+rustup target add wasm32-wasip2
 
 # Build
-cargo build --release --target wasm32-wasip1
+cargo build --release --target wasm32-wasip2
 
-# Output: target/wasm32-wasip1/release/random-example.wasm (~111KB)
+# Output: target/wasm32-wasip2/release/random-example.wasm
 ```
 
 ## Local Testing
 
 ```bash
 # Test with wasmtime
-echo '{"min":1,"max":100}' | wasmtime target/wasm32-wasip1/release/random-example.wasm
+echo '{"min":1,"max":100}' | wasmtime target/wasm32-wasip2/release/random-example.wasm
 
 # Expected output: {"random_number":42}  (some number between 1-100)
 ```
@@ -51,7 +51,7 @@ echo '{"min":1,"max":100}' | wasmtime target/wasm32-wasip1/release/random-exampl
 
 1. Publish the build and deploy it as a project:
 ```bash
-outlayer upload target/wasm32-wasip1/release/random-example.wasm
+outlayer upload target/wasm32-wasip2/release/random-example.wasm
 # prints SHA256 and: FastFS URL: https://test.fastfs.io/<you>/outlayer.testnet/<sha256>.wasm
 outlayer deploy random-example <FastFS URL>
 ```
@@ -62,9 +62,9 @@ sha256 — here the pinned testnet build that `random-contract/` uses:
 near call outlayer.testnet request_execution '{
   "source": {
     "WasmUrl": {
-      "url": "https://wasmhub.testnet.fastfs.io/fastfs.testnet/0bb0668611f0fa9abeabbfaabf48436a46c94aa65ae1a0d106db7212f2d5f88a.wasm",
-      "hash": "0bb0668611f0fa9abeabbfaabf48436a46c94aa65ae1a0d106db7212f2d5f88a",
-      "build_target": "wasm32-wasip1"
+      "url": "https://wasmhub.testnet.fastfs.io/fastfs.testnet/1bd58d7c51a446d8c413f69e0cff7e7f2dbac14075fe33e66e6ac890b396a9ab.wasm",
+      "hash": "1bd58d7c51a446d8c413f69e0cff7e7f2dbac14075fe33e66e6ac890b396a9ab",
+      "build_target": "wasm32-wasip2"
     }
   },
   "resource_limits": {
